@@ -82,6 +82,36 @@ def prune_unwanted_files() -> None:
         remove(".github/workflows/release-publish.yml")
         remove(".github/workflows/release-drafter.yml")
 
+    if "{{cookiecutter.include_ml}}" != "y":
+        slug = "{{cookiecutter.__clean_slug}}"
+        ml_source_files = [
+            f"src/{slug}/conf.py",
+            f"src/{slug}/data.py",
+            f"src/{slug}/model.py",
+            f"src/{slug}/train.py",
+            f"src/{slug}/checkpoint.py",
+            f"src/{slug}/inference.py",
+            f"src/{slug}/automl.py",
+            f"src/{slug}/tracking.py",
+            f"src/{slug}/report.py",
+            f"src/{slug}/configs",
+            f"src/{slug}/flows",
+            f"src/{slug}/templates",
+        ]
+        ml_test_files = [
+            "tests/conftest.py",
+            "tests/test_conf.py",
+            "tests/test_data.py",
+            "tests/test_model.py",
+            "tests/test_train.py",
+            "tests/test_checkpoint.py",
+            "tests/test_inference.py",
+            "tests/test_automl.py",
+            "tests/test_report.py",
+        ]
+        for f in ml_source_files + ml_test_files:
+            remove(f)
+
 
 def setup_git() -> None:
     """Initialize a git repository and set up the initial commit."""

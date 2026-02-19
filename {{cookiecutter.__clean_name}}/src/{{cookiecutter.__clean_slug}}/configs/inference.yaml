@@ -1,0 +1,4 @@
+checkpoint_path: outputs/train/checkpoint-49
+data_path: null
+output_path: outputs/predictions.csv
+batch_size: 64

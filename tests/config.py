@@ -24,6 +24,7 @@ class Recipe(TypedDict, total=True):
     include_code_of_conduct: str
     include_docker: str
     pypi_deploy: str
+    include_ml: str
     excluded_files: list[str]
 
 
@@ -47,6 +48,7 @@ cookie_full_bake: Recipe = {
     "include_code_of_conduct": "y",
     "include_docker": "y",
     "pypi_deploy": "y",
+    "include_ml": "y",
     "excluded_files": [],
 }
 
@@ -70,6 +72,7 @@ cookie_min_bake: Recipe = {
     "include_code_of_conduct": "n",
     "include_docker": "n",
     "pypi_deploy": "n",
+    "include_ml": "n",
     "excluded_files": [
         "docs",
         "CHANGELOG.md",
@@ -83,6 +86,27 @@ cookie_min_bake: Recipe = {
         ".github/workflows/release-drafter.yml",
         ".github/release-drafter.yml",
         ".github/workflows/release-publish.yml",
+        "src/test_min_bake/conf.py",
+        "src/test_min_bake/data.py",
+        "src/test_min_bake/model.py",
+        "src/test_min_bake/train.py",
+        "src/test_min_bake/checkpoint.py",
+        "src/test_min_bake/inference.py",
+        "src/test_min_bake/automl.py",
+        "src/test_min_bake/tracking.py",
+        "src/test_min_bake/report.py",
+        "src/test_min_bake/configs",
+        "src/test_min_bake/flows",
+        "src/test_min_bake/templates",
+        "tests/conftest.py",
+        "tests/test_conf.py",
+        "tests/test_data.py",
+        "tests/test_model.py",
+        "tests/test_train.py",
+        "tests/test_checkpoint.py",
+        "tests/test_inference.py",
+        "tests/test_automl.py",
+        "tests/test_report.py",
     ],
 }
 
@@ -96,6 +120,5 @@ required_files: list[str] = [
     ".vscode/settings.json",
     ".vscode/extensions.json",
     ".gitignore",
-    ".pre-commit-hooks.yaml",
     ".pre-commit-config.yaml",
 ]

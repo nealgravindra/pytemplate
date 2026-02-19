@@ -149,3 +149,15 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+{%- if cookiecutter.include_ml == 'y' %}
+
+# ML outputs and artifacts
+outputs/
+wandb/
+AutogluonModels/
+data/
+*.ckpt
+*.pt
+*.pth
+.metaflow/
+{%- endif %}

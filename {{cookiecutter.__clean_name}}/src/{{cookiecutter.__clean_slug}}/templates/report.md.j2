@@ -1,0 +1,32 @@
+# {{ project_name }} - Training Report
+
+**Generated**: {{ timestamp }}
+**Config**: {{ config_path }}
+
+## Latest Results
+
+| Metric | Value |
+|--------|-------|
+{% for name, value in metrics.items() %}
+| {{ name }} | {{ "%.4f"|format(value) if value is number else value }} |
+{% endfor %}
+
+## Training History
+
+| Run | Epoch | Loss | Val Loss | Timestamp |
+|-----|-------|------|----------|-----------|
+{% for run in history %}
+| {{ run.name }} | {{ run.epoch }} | {{ "%.4f"|format(run.loss) if run.loss is number else run.loss }} | {{ "%.4f"|format(run.val_loss) if run.val_loss is number else run.val_loss }} | {{ run.timestamp }} |
+{% endfor %}
+
+## Configuration
+
+```yaml
+{{ config_yaml }}
+```
+
+{% if wandb_url %}
+## Tracking
+
+[View on W&B]({{ wandb_url }})
+{% endif %}

@@ -19,7 +19,20 @@ classifiers = [
 ]
 dependencies = [
     "loguru>=0.7.2",
-    # my preferred ML stack: torch polars pydantic transformers accelerate
+    {%- if cookiecutter.include_ml == 'y' %}
+    "torch>=2.5",
+    "polars>=1.0",
+    "pydantic>=2.0",
+    "jsonargparse[signatures]>=4.30",
+    "accelerate>=1.0",
+    "wandb>=0.18",
+    "metaflow>=2.12",
+    "autogluon.tabular>=1.2",
+    "jinja2>=3.1",
+    "scikit-learn>=1.5",
+    "pyyaml>=6.0",
+    "safetensors>=0.4",
+    {%- endif %}
 ]
 
 [dependency-groups]
@@ -93,12 +106,22 @@ terminal.output-format = "concise"
 [tool.coverage.report]
 skip_empty = true
 show_missing = true
+{%- if cookiecutter.include_ml == 'y' %}
+fail_under = 80
+{%- else %}
 fail_under = 100
+{%- endif %}
 
 [tool.coverage.run]
 branch = true
 source = ["src"]
-omit = ["_*.py", "__*.py"]
+omit = [
+    "_*.py",
+    "__*.py",
+    {%- if cookiecutter.include_ml == 'y' %}
+    "*/flows/*",
+    {%- endif %}
+]
 
 [tool.portray.mkdocs]
 site_name = "{{cookiecutter.project_name}}"

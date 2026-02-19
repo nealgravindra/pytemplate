@@ -26,7 +26,8 @@
   "include_citation": "y",
   "include_docker": "y",
   "pypi_deploy": "y",
-  "_copy_without_render": [".github/*"],
+  "include_ml": "y",
+  "_copy_without_render": [".github/*", "**/templates/*"],
   "_extensions": ["cookiecutter.extensions.SlugifyExtension"],
   "__prompts__": {
     "project_name": "Name of your project",
@@ -46,6 +47,7 @@
     "include_code_of_conduct": "Include a code of conduct?",
     "include_citation": "Include a citation file?",
     "include_docker": "Include Docker support?",
-    "pypi_deploy": "Include PyPI deployment scripts?"
+    "pypi_deploy": "Include PyPI deployment scripts?",
+    "include_ml": "Include ML pipeline modules (training, inference, AutoGluon, Metaflow, W&B)?"
   }
 }

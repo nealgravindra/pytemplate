@@ -1,0 +1,9 @@
+data:
+  data_path: null
+  val_split: 0.2
+  seed: 42
+
+label_column: target
+preset: medium_quality
+time_limit: 60
+output_dir: outputs/automl

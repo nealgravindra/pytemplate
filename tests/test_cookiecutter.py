@@ -75,6 +75,34 @@ def test_required_files(bake: Bake) -> None:
         f"src/{slug}/logging.py",
         *required_files,
     ]
+    if bake.recipe.get("include_ml") == "y":
+        files.extend([
+            f"src/{slug}/conf.py",
+            f"src/{slug}/data.py",
+            f"src/{slug}/model.py",
+            f"src/{slug}/train.py",
+            f"src/{slug}/checkpoint.py",
+            f"src/{slug}/inference.py",
+            f"src/{slug}/automl.py",
+            f"src/{slug}/tracking.py",
+            f"src/{slug}/report.py",
+            f"src/{slug}/configs/train.yaml",
+            f"src/{slug}/configs/inference.yaml",
+            f"src/{slug}/configs/automl.yaml",
+            f"src/{slug}/configs/accelerate.yaml",
+            f"src/{slug}/flows/train_flow.py",
+            f"src/{slug}/flows/automl_flow.py",
+            f"src/{slug}/templates/report.md.j2",
+            "tests/conftest.py",
+            "tests/test_conf.py",
+            "tests/test_data.py",
+            "tests/test_model.py",
+            "tests/test_train.py",
+            "tests/test_checkpoint.py",
+            "tests/test_inference.py",
+            "tests/test_automl.py",
+            "tests/test_report.py",
+        ])
     for file in files:
         file_path = bake.path / file
         if not file_path.exists():
